@@ -8,7 +8,7 @@ describe('TheCaseWork Search', () => {
         await LoginPage.open()
 
         if (await LoginPage.username.isDisplayed()) {
-            await LoginPage.login(process.env.USERNAME, process.env.PASSWORD)
+            await LoginPage.login(process.env.Casework_Username, process.env.Casework_Password)
         }
 
         try {
