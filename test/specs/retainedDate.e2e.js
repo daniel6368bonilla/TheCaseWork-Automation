@@ -83,7 +83,7 @@ describe('Retained Date Tests', () => {
 
     it('should return to the current month using Go to today', async () => {
     await RetainedDatePage.retainedDateInput.click()
-
+    await expect(RetainedDatePage.monthAndYear).not.toHaveText('')
     const currentMonth = await RetainedDatePage.monthAndYear.getText()
 
     await RetainedDatePage.previousMonthButton.click()

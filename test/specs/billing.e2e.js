@@ -133,7 +133,8 @@ describe('Billing Tests', () => {
 
     for (let i = 0; i < negativeAmounts.length; i++) {
         await BillingPage.fixedFeeInput.click()
-        await browser.keys(['Control', 'a'])
+        await browser.keys('Home')
+        await browser.keys(['Shift', 'End'])
         await browser.keys(negativeAmounts[i])
 
         await expect(BillingPage.fixedFeeInput).toHaveValue(negativeAmounts[i])
@@ -145,7 +146,8 @@ describe('Billing Tests', () => {
     await BillingPage.fixedFeeSwitch.click()
     await BillingPage.fixedFeeInput.click()
 
-    await browser.keys(['Control', 'a'])
+    await browser.keys('Home')
+    await browser.keys(['Shift', 'End'])
     await browser.keys('0')
 
     const amount = await BillingPage.fixedFeeInput.getValue()
@@ -169,7 +171,8 @@ describe('Billing Tests', () => {
     await BillingPage.fixedFeeInput.setValue('250')
 
     await BillingPage.fixedFeeInput.click()
-    await browser.keys(['Control', 'a'])
+    await browser.keys('Home')
+    await browser.keys(['Shift', 'End'])
     await browser.keys('Backspace')
 
     const amount = await BillingPage.fixedFeeInput.getValue()

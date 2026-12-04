@@ -6,6 +6,7 @@ import FiltersPage from '../pageobjects/filters.page.js'
 describe('TheCaseWork Filters', () => {
 
     beforeEach(async () => {
+        await browser.maximizeWindow()
         await LoginPage.open()
 
         if (await LoginPage.username.isDisplayed()) {
@@ -197,7 +198,6 @@ describe('TheCaseWork Filters', () => {
     const users = await FiltersPage.assignedUserOptions
     await users[0].waitForClickable()
     await users[0].click()
-    await expect(FiltersPage.selectedUser).toBeDisplayed()
 
     await FiltersPage.client.waitForClickable()
     await FiltersPage.client.click()
@@ -205,15 +205,16 @@ describe('TheCaseWork Filters', () => {
     const clients = await FiltersPage.clientOptions
     await clients[0].waitForClickable()
     await clients[0].click()
-    await expect(FiltersPage.selectedClient).toBeDisplayed()
 
-    await FiltersPage.caseType.waitForClickable()
-    await FiltersPage.caseType.click()
+    if (await FiltersPage.caseType.getAttribute('aria-expanded') === 'false') {
+        await FiltersPage.caseType.click()
+    }
+
+    await expect(FiltersPage.caseType).toHaveAttribute('aria-expanded', 'true')
 
     const types = await FiltersPage.caseTypeOptions
     await types[0].waitForClickable()
     await types[0].click()
-    await expect(FiltersPage.selectedCaseType).toBeDisplayed()
 
     await FiltersPage.caseStatus.waitForClickable()
     await FiltersPage.caseStatus.click()
@@ -222,12 +223,13 @@ describe('TheCaseWork Filters', () => {
     await statuses[0].waitForClickable()
     await statuses[0].click()
 
+    await FiltersPage.closeFilters.click()
+
     await expect(FiltersPage.selectedUser).toBeDisplayed()
     await expect(FiltersPage.selectedClient).toBeDisplayed()
     await expect(FiltersPage.selectedCaseType).toBeDisplayed()
     await expect(FiltersPage.selectedCaseStatus).toBeDisplayed()
     })
-
     it('should clear all selected filters', async () => {
 
     const totalCases = await SearchPage.caseNames.length
@@ -271,6 +273,9 @@ describe('TheCaseWork Filters', () => {
     it('should apply different assigned user filters', async () => {
     const users = await FiltersPage.assignedUserNames
     const options = await FiltersPage.assignedUserOptions
+
+    await expect(users[0]).not.toHaveText('')
+    await expect(users[users.length - 1]).not.toHaveText('')
 
     const firstUser = await users[0].getText()
     const lastUser = await users[users.length - 1].getText()
@@ -379,103 +384,78 @@ describe('TheCaseWork Filters', () => {
     await expect(FiltersPage.selectedCaseStatus).toHaveText(`Status: ${lastStatus}`)
     })
 
-    it('should apply different filter combinations', async () => {
+    it('should apply assigned user and client filters', async () => {
 
-    // Assigned User + Client
     const users = await FiltersPage.assignedUserOptions
     await users[0].waitForClickable()
     await users[0].click()
 
-    await FiltersPage.client.waitForClickable()
     await FiltersPage.client.click()
 
     const clients = await FiltersPage.clientOptions
     await clients[0].waitForClickable()
     await clients[0].click()
 
+    await FiltersPage.closeFilters.click()
+
     await expect(FiltersPage.selectedUser).toBeDisplayed()
     await expect(FiltersPage.selectedClient).toBeDisplayed()
+    })
 
-    await FiltersPage.clearFilters.waitForClickable()
-    await FiltersPage.clearFilters.click()
+    it('should apply case type and case status filters', async () => {
 
-    await expect(FiltersPage.selectedUser).not.toBeDisplayed()
-    await expect(FiltersPage.selectedClient).not.toBeDisplayed()
-
-    // Case Type + Case Status
-    await FiltersPage.caseType.waitForClickable()
     await FiltersPage.caseType.click()
 
     const types = await FiltersPage.caseTypeOptions
     await types[0].waitForClickable()
     await types[0].click()
 
-    await FiltersPage.caseStatus.waitForClickable()
     await FiltersPage.caseStatus.click()
 
     const statuses = await FiltersPage.caseStatusOptions
     await statuses[0].waitForClickable()
     await statuses[0].click()
 
+    await FiltersPage.closeFilters.click()
+
     await expect(FiltersPage.selectedCaseType).toBeDisplayed()
     await expect(FiltersPage.selectedCaseStatus).toBeDisplayed()
+    })
+    it('should apply assigned user and case status filters', async () => {
 
-    await FiltersPage.clearFilters.waitForClickable()
-    await FiltersPage.clearFilters.click()
+    const users = await FiltersPage.assignedUserOptions
+    await users[0].waitForClickable()
+    await users[0].click()
 
-    await expect(FiltersPage.selectedCaseType).not.toBeDisplayed()
-    await expect(FiltersPage.selectedCaseStatus).not.toBeDisplayed()
+    await FiltersPage.caseStatus.click()
 
-    // Assigned User + Case Status
-    if (await FiltersPage.assignedUser.getAttribute('aria-expanded') === 'false') {
-        await FiltersPage.assignedUser.click()
-    }
+    const statuses = await FiltersPage.caseStatusOptions
+    await statuses[0].waitForClickable()
+    await statuses[0].click()
 
-    const newUsers = await FiltersPage.assignedUserOptions
-    await newUsers[0].waitForClickable()
-    await newUsers[0].click()
-
-    if (await FiltersPage.caseStatus.getAttribute('aria-expanded') === 'false') {
-        await FiltersPage.caseStatus.click()
-    }
-
-    const newStatuses = await FiltersPage.caseStatusOptions
-    await newStatuses[0].waitForClickable()
-    await newStatuses[0].click()
+    await FiltersPage.closeFilters.click()
 
     await expect(FiltersPage.selectedUser).toBeDisplayed()
     await expect(FiltersPage.selectedCaseStatus).toBeDisplayed()
+    })
 
-    await FiltersPage.clearFilters.waitForClickable()
-    await FiltersPage.clearFilters.click()
+    it('should apply client and case type filters', async () => {
 
-    await expect(FiltersPage.selectedUser).not.toBeDisplayed()
-    await expect(FiltersPage.selectedCaseStatus).not.toBeDisplayed()
+    await FiltersPage.client.click()
 
-    // Client + Case Type
-    if (await FiltersPage.client.getAttribute('aria-expanded') === 'false') {
-        await FiltersPage.client.click()
-    }
+    const clients = await FiltersPage.clientOptions
+    await clients[0].waitForClickable()
+    await clients[0].click()
 
-    const newClients = await FiltersPage.clientOptions
-    await newClients[0].waitForClickable()
-    await newClients[0].click()
+    await FiltersPage.caseType.click()
 
-    if (await FiltersPage.caseType.getAttribute('aria-expanded') === 'false') {
-        await FiltersPage.caseType.click()
-    }
+    const types = await FiltersPage.caseTypeOptions
+    await types[0].waitForClickable()
+    await types[0].click()
 
-    const newTypes = await FiltersPage.caseTypeOptions
-    await newTypes[0].waitForClickable()
-    await newTypes[0].click()
+    await FiltersPage.closeFilters.click()
 
     await expect(FiltersPage.selectedClient).toBeDisplayed()
     await expect(FiltersPage.selectedCaseType).toBeDisplayed()
-
-    await FiltersPage.clearFilters.waitForClickable()
-    await FiltersPage.clearFilters.click()
-
-    await expect(FiltersPage.selectedClient).not.toBeDisplayed()
-    await expect(FiltersPage.selectedCaseType).not.toBeDisplayed()
     })
 })
