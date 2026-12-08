@@ -84,11 +84,16 @@ class FiltersPage extends Page {
     }
 
     get caseTypeResults() {
-    return $$('.fui-TableCellLayout.f1aehjj5 span.fui-Text')
+    return $$('[role="gridcell"]:nth-child(2) span.fui-Text')
     }
 
     get caseStatusResults() {
-    return $$('.fui-TableCellLayout.f1q532pw .fui-TableCellLayout__main > span.fui-Text')
+    return $$('[role="gridcell"]:nth-child(7) span.fui-Text')
+    }
+
+    async selectFirstOption(options) {
+    await options[0].waitForClickable()
+    await options[0].click()
     }
 }
 

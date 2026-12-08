@@ -195,16 +195,12 @@ describe('TheCaseWork Filters', () => {
 
     it('should apply multiple filters', async () => {
 
-    const users = await FiltersPage.assignedUserOptions
-    await users[0].waitForClickable()
-    await users[0].click()
+    await FiltersPage.selectFirstOption(await FiltersPage.assignedUserOptions)
 
     await FiltersPage.client.waitForClickable()
     await FiltersPage.client.click()
 
-    const clients = await FiltersPage.clientOptions
-    await clients[0].waitForClickable()
-    await clients[0].click()
+    await FiltersPage.selectFirstOption(await FiltersPage.clientOptions)
 
     if (await FiltersPage.caseType.getAttribute('aria-expanded') === 'false') {
         await FiltersPage.caseType.click()
@@ -212,16 +208,12 @@ describe('TheCaseWork Filters', () => {
 
     await expect(FiltersPage.caseType).toHaveAttribute('aria-expanded', 'true')
 
-    const types = await FiltersPage.caseTypeOptions
-    await types[0].waitForClickable()
-    await types[0].click()
+   await FiltersPage.selectFirstOption(await FiltersPage.caseTypeOptions)
 
     await FiltersPage.caseStatus.waitForClickable()
     await FiltersPage.caseStatus.click()
 
-    const statuses = await FiltersPage.caseStatusOptions
-    await statuses[0].waitForClickable()
-    await statuses[0].click()
+    await FiltersPage.selectFirstOption(await FiltersPage.caseStatusOptions)
 
     await FiltersPage.closeFilters.click()
 
@@ -234,17 +226,13 @@ describe('TheCaseWork Filters', () => {
 
     const totalCases = await SearchPage.caseNames.length
 
-    const users = await FiltersPage.assignedUserOptions
-    await users[0].waitForClickable()
-    await users[0].click()
+    await FiltersPage.selectFirstOption(await FiltersPage.assignedUserOptions)
     await expect(FiltersPage.selectedUser).toBeDisplayed()
 
     await FiltersPage.client.waitForClickable()
     await FiltersPage.client.click()
 
-    const clients = await FiltersPage.clientOptions
-    await clients[0].waitForClickable()
-    await clients[0].click()
+    await FiltersPage.selectFirstOption(await FiltersPage.clientOptions)
     await expect(FiltersPage.selectedClient).toBeDisplayed()
 
     await FiltersPage.clearFilters.waitForClickable()
@@ -386,16 +374,9 @@ describe('TheCaseWork Filters', () => {
 
     it('should apply assigned user and client filters', async () => {
 
-    const users = await FiltersPage.assignedUserOptions
-    await users[0].waitForClickable()
-    await users[0].click()
-
+    await FiltersPage.selectFirstOption(await FiltersPage.assignedUserOptions)
     await FiltersPage.client.click()
-
-    const clients = await FiltersPage.clientOptions
-    await clients[0].waitForClickable()
-    await clients[0].click()
-
+    await FiltersPage.selectFirstOption(await FiltersPage.clientOptions)
     await FiltersPage.closeFilters.click()
 
     await expect(FiltersPage.selectedUser).toBeDisplayed()
@@ -405,16 +386,9 @@ describe('TheCaseWork Filters', () => {
     it('should apply case type and case status filters', async () => {
 
     await FiltersPage.caseType.click()
-
-    const types = await FiltersPage.caseTypeOptions
-    await types[0].waitForClickable()
-    await types[0].click()
-
+    await FiltersPage.selectFirstOption(await FiltersPage.caseTypeOptions)
     await FiltersPage.caseStatus.click()
-
-    const statuses = await FiltersPage.caseStatusOptions
-    await statuses[0].waitForClickable()
-    await statuses[0].click()
+    await FiltersPage.selectFirstOption(await FiltersPage.caseStatusOptions)
 
     await FiltersPage.closeFilters.click()
 
@@ -429,9 +403,7 @@ describe('TheCaseWork Filters', () => {
 
     await FiltersPage.caseStatus.click()
 
-    const statuses = await FiltersPage.caseStatusOptions
-    await statuses[0].waitForClickable()
-    await statuses[0].click()
+    await FiltersPage.selectFirstOption(await FiltersPage.caseStatusOptions)
 
     await FiltersPage.closeFilters.click()
 
@@ -443,15 +415,11 @@ describe('TheCaseWork Filters', () => {
 
     await FiltersPage.client.click()
 
-    const clients = await FiltersPage.clientOptions
-    await clients[0].waitForClickable()
-    await clients[0].click()
+    await FiltersPage.selectFirstOption(await FiltersPage.clientOptions)
 
     await FiltersPage.caseType.click()
 
-    const types = await FiltersPage.caseTypeOptions
-    await types[0].waitForClickable()
-    await types[0].click()
+    await FiltersPage.selectFirstOption(await FiltersPage.caseTypeOptions)
 
     await FiltersPage.closeFilters.click()
 
